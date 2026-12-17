@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты — Pirate Token Shop</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="brand">
+        <img src="logo.png" alt="Pirate Token Shop">
+        <span>Pirate Token Shop</span>
+    </header>
+    <input type="checkbox" id="burger-toggle" class="burger-toggle">
+    <label for="burger-toggle" class="burger-label">☰ Меню</label>
+    <nav class="main-nav">
+        <ul class="nav-list">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="Игры.html">Игры</a></li>
+            <li><a href="Контакты.html">Контакты</a></li>
+            <li id="admin-nav-item" style="display: none;"><a href="index.html#admin-panel"> Административная панель</a></li>
+        </ul>
+        <button id="login-btn" class="login-btn">Войти</button>
+        <div id="user-menu" class="user-menu" style="display: none;">
+            <span id="user-display-name" class="user-name">Пользователь</span>
+            <button id="logout-btn" class="logout-btn-small">Выйти</button>
+        </div>
+    </nav>
+    <div class="auth-modal" id="auth-modal">
+        <div class="auth-modal-window">
+            <button class="modal-close" id="modal-close">✕</button>
+            <h2 class="auth-title">Добро пожаловать!</h2>
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Вход</button>
+                <button class="auth-tab" data-tab="register">Регистрация</button>
+            </div>
+            <form id="login-form" class="auth-form active">
+                <div class="form-group">
+                    <label for="login-email">Email:</label>
+                    <input type="email" id="login-email" placeholder="example@mail.ru" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Пароль:</label>
+                    <input type="password" id="login-password" placeholder="••••••" required>
+                </div>
+                <button type="submit" class="auth-btn">Войти</button>
+            </form>
+            <form id="register-form" class="auth-form">
+                <div class="form-group">
+                    <label for="register-name">Имя:</label>
+                    <input type="text" id="register-name" placeholder="Ваше имя" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email:</label>
+                    <input type="email" id="register-email" placeholder="example@mail.ru" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Пароль (мин. 6 символов):</label>
+                    <input type="password" id="register-password" placeholder="••••••" minlength="6" required>
+                </div>
+                <button type="submit" class="auth-btn">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
+    <main class="content">
+        <h1>Контакты</h1>
+        <p>Пишите нам: crew@pirate-token-shop.example. Мы на связи каждый день, пока позволяет прилив.</p>
+        <a href="index.html">Вернуться на главную</a>
+    </main>
+    <script src="script.js"></script>
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+        import { getFirestore } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+        import { getAnalytics } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-analytics.js';
+        import { getAuth } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
+        const firebaseConfig = {
+            apiKey: "AIzaSyAcI68By3ufrg2JMrbiAtT8GC86bynTpx8",
+            authDomain: "pirate-token-shop.firebaseapp.com",
+            projectId: "pirate-token-shop",
+            storageBucket: "pirate-token-shop.firebasestorage.app",
+            messagingSenderId: "442693245225",
+            appId: "1:442693245225:web:cea274f2cd7ed3e105ff38",
+            measurementId: "G-XKKNRC3KWK"
+        };
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+        const analytics = getAnalytics(app);
+        console.log('Firebase подключен!');
+        console.log('Project ID:', firebaseConfig.projectId);
+        window.db = db;
+        window.auth = auth;
+        window.firebaseReady = true;
+    </script>
+</body>
+</html>
